@@ -1,0 +1,34 @@
+Total Sales = SUM(Orders[Sales])
+
+Total Profit = SUM(Orders[Profit])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Sales])
+
+Total Orders = DISTINCTCOUNT(Orders[Order ID])
+
+Avg Order Value = DIVIDE([Total Sales], [Total Orders])
+
+Sales LY =
+CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR('Date'[Date])
+)
+
+YoY Growth % =
+DIVIDE([Total Sales] - [Sales LY], [Sales LY])
+
+Avg Discount = AVERAGE(Orders[Discount])
+
+Loss-Making Lines =
+CALCULATE(
+    COUNTROWS(Orders),
+    FILTER(Orders, Orders[Profit] < 0)
+)
+
+Repeat Customers =
+COUNTROWS(
+    FILTER(
+        VALUES(Orders[Customer ID]),
+        CALCULATE(DISTINCTCOUNT(Orders[Order ID])) > 1
+    )
+)

@@ -1,0 +1,8 @@
+# Data and generated files
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+# Keep the source CSV out of Git unless you have checked its license/redistribution terms
+data/raw/*.csv
+data/cleaned/*.csv
